@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Num Shop</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f6f9;
+      color: #111;
+    }
+    .box {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+    p {
+      font-size: 14px;
+      color: #555;
+      margin: 0 0 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    select, input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+    }
+    button {
+      background: #0088cc;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Num Shop</h1>
+    <p>ជ្រើសរើសទំនិញ និងបំពេញព័ត៌មានដើម្បីកុម្ម៉ង់។</p>
+
+    <label for="product">ជ្រើសរើសទំនិញ</label>
+    <select id="product">
+      <option value="ទំនិញម៉ូដទី ១">ទំនិញម៉ូដទី ១</option>
+      <option value="ទំនិញម៉ូដទី ២">ទំនិញម៉ូដទី ២</option>
+    </select>
+
+    <label for="qty">ចំនួន</label>
+    <input id="qty" type="number" min="1" value="1" />
+
+    <label for="contact">លេខទូរសព្ទ និងទីតាំង</label>
+    <input id="contact" type="text" placeholder="ឧទាហរណ៍៖ 012 345 678 - ភ្នំពេញ" />
+
+    <button id="orderBtn" type="button">Order now</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    document.getElementById("orderBtn").addEventListener("click", () => {
+      const order = {
+        shop: "Num Shop",
+        product: document.getElementById("product").value,
+        qty: document.getElementById("qty").value,
+        contact: document.getElementById("contact").value
+      };
+      if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify(order));
+      } else {
+        alert("ព័ត៌មានកុម្ម៉ង់៖ " + JSON.stringify(order));
+      }
+    });
+  </script>
+</body>
+</html>
